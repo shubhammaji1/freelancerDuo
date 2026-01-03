@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Bars3Icon, XMarkIcon, SunIcon, MoonIcon } from '@heroicons/react/24/outline';
 import { useTheme } from '../context/ThemeContext';
 
@@ -22,135 +22,175 @@ const Navbar: React.FC = () => {
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
-    { name: 'Services', path: '/services' },
-    { name: 'Portfolio', path: '/portfolio' },
-    // { name: 'Testimonials', path: '/testimonials' },
-    // { name: 'Blog', path: '/blog' },
-    { name: 'Contact', path: '/contact' },
+    // { name: 'Services', path: '/services' },
+    { name: 'Work', path: '/work' },
+    // { name: 'Contact', path: '/contact' },
   ];
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      className={`fixed w-full z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-white/95 dark:bg-gray-900/95 backdrop-blur-md shadow-lg border-b border-gray-200/20 dark:border-gray-700/20'
-          : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          <Link to="/" className="flex items-center space-x-2">
-            <motion.div 
-              whileHover={{ scale: 1.1, rotateY: 180 }}
-              transition={{ duration: 0.3 }}
-              className="w-12 h-12 bg-gradient-to-r from-primary-500 to-accent-500 rounded-xl flex items-center justify-center shadow-lg"
-            >
-              <span className="text-black font-bold text-xl">FL</span>
-            </motion.div>
-            <span className="text-2xl font-bold bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent">FreelanceDuo</span>
-          </Link>
+    <>
+      <motion.nav
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.5 }}
+        // CHANGED: Fixed positioning with 'top-4' or 'top-6' creates the floating effect
+        // 'max-w-5xl' and 'mx-auto' centers the pill
+        className="fixed top-6 left-0 right-0 z-50 mx-auto w-[95%] max-w-5xl"
+      >
+        <div 
+            // CHANGED: Added rounded-full for pill shape, border, and shadow
+            className={`
+            relative px-2 py-2 md:px-6 md:py-3 transition-all duration-300 rounded-full border
+            ${scrolled || isOpen
+                ? 'bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-gray-200 dark:border-gray-700 shadow-xl' 
+                : 'bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200/50 dark:border-gray-700/50 shadow-lg'
+            }
+            `}
+        >
+          <div className="flex justify-between items-center">
+            
+            {/* 1. Logo Section */}
+            <Link to="/" className="flex items-center space-x-2 pl-2">
+                <svg 
+                  viewBox="0 0 200 200" 
+                  fill="none" 
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-8 h-8" 
+                >
+                  <path 
+                    d="M60 60 H120 C145 60 160 75 160 95 C160 115 150 130 130 135" 
+                    stroke="#2563EB" 
+                    strokeWidth="16" 
+                    strokeLinecap="round"
+                  />
+                  <path 
+                    d="M50 70 V140 H110 C135 140 150 120 150 95" 
+                    stroke="#0D9488" 
+                    strokeWidth="16" 
+                    strokeLinecap="round" 
+                    strokeLinejoin="round"
+                  />
+                  <path 
+                    d="M50 100 H90" 
+                    stroke="#0D9488" 
+                    strokeWidth="16" 
+                    strokeLinecap="round"
+                  />
+                </svg>
+              <span className="text-xl font-bold bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent hidden sm:block">
+                FreelanceDuo
+              </span>
+            </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-8">
-            {navLinks.map((link) => (
-              <motion.div
-                key={link.name}
-                whileHover={{ y: -2 }}
-                transition={{ duration: 0.2 }}
-              >
+            {/* 2. Desktop Navigation (Centered) */}
+            <div className="hidden lg:flex items-center space-x-1">
+              {navLinks.map((link) => (
                 <Link
+                  key={link.name}
                   to={link.path}
-                  className={`relative text-sm font-medium transition-all duration-300 hover:text-primary-500 dark:hover:text-primary-400 ${
+                  className={`relative px-4 py-2 text-sm font-medium rounded-full transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-800 ${
                     location.pathname === link.path
-                      ? 'text-primary-500 dark:text-primary-400'
-                      : 'text-gray-700 dark:text-gray-300'
+                      ? 'text-primary-600 dark:text-primary-400 bg-gray-50 dark:bg-gray-800/50'
+                      : 'text-gray-600 dark:text-gray-300'
                   }`}
                 >
                   {link.name}
-                  {location.pathname === link.path && (
-                    <motion.div
-                      layoutId="activeTab"
-                      className="absolute -bottom-2 left-0 right-0 h-0.5 bg-gradient-to-r from-primary-500 to-accent-500 rounded-full"
-                    />
-                  )}
+                </Link>
+              ))}
+            </div>
+
+            {/* 3. Right Side: Theme Toggle + CTA Button */}
+            <div className="hidden lg:flex items-center space-x-3 pr-1">
+              <motion.button
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+                onClick={toggleTheme}
+                className="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+              >
+                {isDark ? (
+                  <SunIcon className="w-5 h-5 text-yellow-500" />
+                ) : (
+                  <MoonIcon className="w-5 h-5 text-gray-600" />
+                )}
+              </motion.button>
+
+              {/* Added "Start Project" Button to match image */}
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                <Link target="_blank"
+                  to="https://calendly.com/freelaceduo/30min"
+                  className="bg-gray-800 hover:bg-gray-900 dark:bg-white dark:hover:bg-gray-100 text-white dark:text-gray-900 px-6 py-2.5 rounded-full text-sm font-semibold transition-colors shadow-md"
+                >
+                  Start Project
                 </Link>
               </motion.div>
-            ))}
-            <motion.button
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              onClick={toggleTheme}
-              className="p-3 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all duration-300 shadow-md hover:shadow-lg"
-            >
-              {isDark ? (
-                <SunIcon className="w-5 h-5 text-yellow-500" />
-              ) : (
-                <MoonIcon className="w-5 h-5 text-gray-700" />
-              )}
-            </motion.button>
-          </div>
+            </div>
 
-          {/* Mobile menu button */}
-          <div className="lg:hidden flex items-center space-x-3">
-            <motion.button
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              onClick={toggleTheme}
-              className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
-            >
-              {isDark ? (
-                <SunIcon className="w-5 h-5 text-yellow-500" />
-              ) : (
-                <MoonIcon className="w-5 h-5 text-gray-700" />
-              )}
-            </motion.button>
-            <motion.button
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-            >
-              {isOpen ? (
-                <XMarkIcon className="w-6 h-6" />
-              ) : (
-                <Bars3Icon className="w-6 h-6" />
-              )}
-            </motion.button>
+            {/* Mobile Actions (Toggle + Menu) */}
+            <div className="lg:hidden flex items-center space-x-2 pr-2">
+               <button
+                onClick={toggleTheme}
+                className="p-2 rounded-full bg-gray-100 dark:bg-gray-800"
+              >
+                {isDark ? (
+                  <SunIcon className="w-5 h-5 text-yellow-500" />
+                ) : (
+                  <MoonIcon className="w-5 h-5 text-gray-600" />
+                )}
+              </button>
+              <button
+                onClick={() => setIsOpen(!isOpen)}
+                className="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 transition-colors"
+              >
+                {isOpen ? (
+                  <XMarkIcon className="w-6 h-6 text-gray-700 dark:text-gray-300" />
+                ) : (
+                  <Bars3Icon className="w-6 h-6 text-gray-700 dark:text-gray-300" />
+                )}
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* Mobile Navigation */}
-        <motion.div
-          initial={false}
-          animate={isOpen ? { height: 'auto', opacity: 1 } : { height: 0, opacity: 0 }}
-          className="lg:hidden overflow-hidden bg-white/95 dark:bg-gray-900/95 backdrop-blur-md rounded-b-2xl"
-        >
-          <div className="py-6 px-4 space-y-3">
-            {navLinks.map((link) => (
-              <motion.div
-                key={link.name}
-                whileHover={{ x: 10 }}
-                transition={{ duration: 0.2 }}
-              >
-                <Link
-                  to={link.path}
-                  onClick={() => setIsOpen(false)}
-                  className={`block px-4 py-3 rounded-xl text-base font-medium transition-all duration-300 ${
-                    location.pathname === link.path
-                      ? 'text-primary-500 bg-primary-50 dark:bg-primary-900/20 dark:text-primary-400'
-                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-      </div>
-    </motion.nav>
+        {/* Mobile Navigation Menu - detached from the pill for cleaner look */}
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -20, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -20, scale: 0.95 }}
+              transition={{ duration: 0.2 }}
+              className="absolute top-full left-0 right-0 mt-2 p-2"
+            >
+              <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden p-2">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.name}
+                    to={link.path}
+                    onClick={() => setIsOpen(false)}
+                    className={`block px-4 py-3 rounded-xl text-center text-sm font-medium transition-colors ${
+                      location.pathname === link.path
+                        ? 'bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400'
+                        : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800'
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                ))}
+                <div className="mt-2 pt-2 border-t border-gray-100 dark:border-gray-800">
+                  <Link
+                    to="/contact"
+                    onClick={() => setIsOpen(false)}
+                    className="block w-full text-center bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-4 py-3 rounded-xl text-sm font-bold"
+                  >
+                    Start Project
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.nav>
+    </>
   );
 };
 
