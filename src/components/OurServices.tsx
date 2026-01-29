@@ -22,7 +22,7 @@ const ServicesAnimation: React.FC = () => {
       <div className="absolute inset-0 z-10">
         {/* Added position to camera to standardise depth */}
         <Canvas flat camera={{ fov: 30, position: [0, 0, 7] }}>
-          <OrbitControls enableZoom={false} />
+          {/* <OrbitControls enableZoom={false} /> */}
           <ambientLight intensity={1} />
           
           <Scene />

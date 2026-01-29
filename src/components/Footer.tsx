@@ -40,7 +40,7 @@ const Footer: React.FC = () => {
               </div>
               {/* REMOVED 'hidden sm:block' to make it visible on mobile */}
               <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-teal-500 bg-clip-text text-transparent block">
-                FreelanceDuo
+                FreelancerDuo
               </span>
             </Link>
             
@@ -84,7 +84,7 @@ const Footer: React.FC = () => {
             <div className="space-y-4 md:space-y-6">
               <h3 className="text-xs font-bold uppercase tracking-[0.3em] text-blue-600">Reach Out</h3>
               <div className="space-y-3 md:space-y-4 text-gray-500 dark:text-gray-400 font-medium">
-                <a href="mailto:hello@freelanceduo.com" className="hover:text-gray-900 dark:hover:text-white block transition-colors break-words">hello@freelanceduo.com</a>
+                <a href="mailto:hello@freelanceduo.com" className="hover:text-gray-900 dark:hover:text-white block transition-colors break-words">freelaceduo@gmail.com</a>
                 <p>+1 (555) 123-4567</p>
                 <div className="flex items-center text-green-500 text-sm font-bold">
                   <span className="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse" />
@@ -112,7 +112,7 @@ const Footer: React.FC = () => {
         {/* Bottom Footer Section */}
         <div className="pt-8 md:pt-10 border-t border-gray-100 dark:border-gray-800 flex flex-col md:flex-row justify-between items-center gap-6">
           <p className="text-sm font-medium text-gray-400 text-center md:text-left">
-            © {currentYear} FreelanceDuo. <span className="inline">— Made for the web.</span>
+            © {currentYear} FreelancerDuo. <span className="inline">— Made for the web.</span>
           </p>
           
           <div className="flex gap-6 md:gap-8 text-[11px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-600">

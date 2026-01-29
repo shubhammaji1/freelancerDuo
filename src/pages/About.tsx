@@ -12,17 +12,18 @@ import {
   Zap,
   Shield,
   Users,
-  Rocket
+  Rocket,
+  Fingerprint
 } from 'lucide-react';
 
-// --- NEW COMPONENT: The Scroll Thread ---
+// --- COMPONENT: The Scroll Thread ---
 const ScrollThread = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   
   // Track scroll progress relative to this specific container
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start center", "end center"] // Starts drawing when container hits center of screen
+    offset: ["start center", "end center"] 
   });
 
   // Map scroll progress (0 to 1) to path length (0 to 1)
@@ -52,12 +53,6 @@ const ScrollThread = () => {
           </linearGradient>
         </defs>
         
-        {/* Path logic:
-          M 250 0   -> Start at X=25% (roughly center of left image), Y=0 (top of SVG/bottom of Card 1)
-          C 250 200 -> Control point 1 (Vertical drop)
-            750 200 -> Control point 2 (Move across)
-            750 400 -> End at X=75% (roughly center of right image), Y=400 (bottom of SVG/top of Card 2)
-        */}
         <motion.path
           d="M 250 0 C 250 200, 750 200, 750 400"
           stroke="url(#threadGradient)"
@@ -67,7 +62,6 @@ const ScrollThread = () => {
           style={{ pathLength, opacity }}
         />
         
-        {/* Optional: Add a glowing dot at the head of the line */}
         <motion.circle 
           r="6" 
           fill="#9333EA"
@@ -89,22 +83,30 @@ const About: React.FC = () => {
       role: 'Full-Stack Developer',
       bio: 'Passionate about creating scalable web applications with 5+ years of experience in React, Node.js, and cloud technologies.',
       skills: ['React', 'Node.js', 'TypeScript', 'MongoDB', 'Canva', 'Vercel'],
-      image: 'https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?auto=compress&cs=tinysrgb&w=400',
+      image: '/myphoto.jpeg',
       experience: '1+ Years',
       projects: '28+ Projects',
       socials: { github: '#', linkedin: '#', twitter: '#' },
-      icon: <Terminal className="w-6 h-6" />
+      icon: <Terminal className="w-6 h-6" />,
+      code: 'DEV-FSD',
+      dob: '15',
+      dom:'12',
+      doy:'2002'
     },
     {
       name: 'Pritam Roy Choudhury',
       role: 'Full-Stack Developer',
       bio: 'Creative designer and frontend expert focused on crafting beautiful, user-centered digital experiences that convert.',
       skills: ['React', 'Node.js', 'TypeScript', 'MongoDB', 'Figma', 'Adobe PS'],
-      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+      image: '/photo.jpeg',
       experience: '1+ Years',
       projects: '30+ Projects',
       socials: { github: '#', linkedin: '#', twitter: '#' },
-      icon: <Palette className="w-6 h-6" />
+      icon: <Palette className="w-6 h-6" />,
+      code: 'DEV-UIX',
+      dob: '02',
+      dom:'02',
+      doy:'2002'
     }
   ];
 
@@ -121,12 +123,7 @@ const About: React.FC = () => {
     visible: { opacity: 1, y: 0 }
   };
 
-
-  
-
   return (
-
-      
     <div className="pt-16 min-h-screen bg-gray-50 dark:bg-gray-950 overflow-hidden">
       
       {/* Background Decor elements */}
@@ -175,52 +172,127 @@ const About: React.FC = () => {
                   index % 2 === 1 ? 'lg:flex-row-reverse' : ''
                 }`}
               >
-                {/* --- ADDED: The Thread Connector logic --- */}
-                {/* We render the thread ONLY inside the first card (index 0), pointing to the next one */}
+                {/* Connector Logic */}
                 {index === 0 && <ScrollThread />}
                 
-                {/* Image Side */}
-                <div className="lg:w-1/2 w-full">
-                  <div className="relative group perspective-1000">
-                    <motion.div
-                      whileHover={{ rotateY: index % 2 === 0 ? 5 : -5, scale: 1.02 }}
-                      transition={{ duration: 0.5 }}
-                      className="relative z-20 rounded-3xl overflow-hidden shadow-2xl border-4 border-white dark:border-gray-800"
-                    >
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent z-10"></div>
-                      <img
-                        src={member.image || "https://via.placeholder.com/400"}
-                        alt={member.name}
-                        className="w-full h-[500px] object-cover object-top transition-transform duration-700 group-hover:scale-110"
-                      />
-                      {/* Floating Info on Image */}
-                      <div className="absolute bottom-0 left-0 right-0 p-6 z-20 text-white transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-                         <div className="flex gap-4 justify-center">
-                            <a href={member.socials.github} className="p-2 bg-white/20 backdrop-blur-md rounded-full hover:bg-white hover:text-black transition-colors"><Github size={20} /></a>
-                            <a href={member.socials.linkedin} className="p-2 bg-white/20 backdrop-blur-md rounded-full hover:bg-white hover:text-blue-600 transition-colors"><Linkedin size={20} /></a>
-                            <a href={member.socials.twitter} className="p-2 bg-white/20 backdrop-blur-md rounded-full hover:bg-white hover:text-sky-500 transition-colors"><Twitter size={20} /></a>
-                         </div>
-                      </div>
-                    </motion.div>
-                    {/* Decorative Blob Behind Image */}
-                    <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] rounded-full blur-[60px] -z-10 opacity-60 ${index % 2 === 0 ? 'bg-indigo-500/30' : 'bg-purple-500/30'}`}></div>
-                    
-                    {/* Floating Tech Badge */}
+                {/* --- NEW: Passport Style Card Design --- */}
+                <div className="lg:w-1/2 w-full perspective-1000 group">
                     <motion.div 
-                      animate={{ y: [0, -10, 0] }}
-                      transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                      className="absolute -top-6 -right-6 z-30 bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700"
+                        whileHover={{ rotateY: index % 2 === 0 ? 5 : -5, rotateX: 5, scale: 1.02 }}
+                        transition={{ duration: 0.5 }}
+                        className="relative w-full aspect-[1.586/1] rounded-2xl bg-gradient-to-br from-indigo-600 via-purple-700 to-pink-600 shadow-2xl overflow-hidden border border-white/20 select-none"
                     >
-                      <div className="text-indigo-600 dark:text-indigo-400">
-                        {member.icon}
-                      </div>
+                        {/* Card Texture Overlay */}
+                        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-40 mix-blend-overlay"></div>
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-white/10"></div>
+                        
+                        {/* Holographic Watermark */}
+                        <div className="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
+                            <div className="text-white transform rotate-12">
+                                <Globe size={240} strokeWidth={0.5} />
+                            </div>
+                        </div>
+
+                        {/* Top Header */}
+                        <div className="relative z-10 w-full pt-4 pb-2 text-center border-b border-white/10">
+                            <div className="text-[10px] md:text-xs font-bold tracking-[0.3em] text-indigo-100/80 uppercase">
+                                Republic of Code
+                            </div>
+                            <div className="text-base md:text-xl font-black tracking-widest text-white uppercase drop-shadow-md">
+                                Developer Identity
+                            </div>
+                        </div>
+
+                        {/* Passport Body */}
+                        <div className="relative z-10 p-4 md:p-6 grid grid-cols-[auto_1fr] gap-4 md:gap-6 h-full">
+                            
+                            {/* Photo Area */}
+                            <div className="flex flex-col gap-2">
+                                <div className="w-24 md:w-32 aspect-[4/5] bg-indigo-900/50 rounded-lg overflow-hidden border-2 border-white/30 shadow-inner relative group-hover:border-white/60 transition-colors">
+                                    <img 
+                                        src={member.image} 
+                                        alt={member.name}
+                                        className="w-full h-full object-cover filter contrast-125 sepia-[0.2]"
+                                    />
+                                    {/* Hologram Effect on Photo */}
+                                    <div className="absolute inset-0 bg-gradient-to-tr from-indigo-500/20 to-pink-500/20 mix-blend-overlay"></div>
+                                </div>
+                                {/* Signature Area */}
+                                <div className="hidden md:flex justify-center opacity-70">
+                                   <div className="font-handwriting text-white text-xs rotate-[-10deg] border-b border-white/40 pb-1 px-2">
+                                     {member.name.split(' ')[0]}
+                                   </div>
+                                </div>
+                            </div>
+
+                            {/* Data Fields */}
+                            <div className="flex flex-col justify-start gap-3 md:gap-4 min-w-0">
+                                {/* Top Row: Country & ID */}
+                                <div className="flex justify-between items-start border-b border-white/10 pb-2">
+                                    <div>
+                                        <div className="text-[8px] md:text-[10px] text-indigo-200 uppercase tracking-wider font-semibold">Type / Code</div>
+                                        <div className="font-mono text-xs md:text-sm font-bold text-white tracking-widest">P / {member.code}</div>
+                                    </div>
+                                    {/* <div className="text-right">
+                                        <div className="text-[8px] md:text-[10px] text-indigo-200 uppercase tracking-wider font-semibold">Passport No.</div>
+                                        <div className="font-mono text-xs md:text-sm font-bold text-amber-300 tracking-widest shadow-black drop-shadow-sm">
+                                            S5471{index}83RR
+                                        </div>
+                                    </div> */}
+                                </div>
+
+                                {/* Name Field */}
+                                <div>
+                                    <div className="text-[8px] md:text-[10px] text-indigo-200 uppercase tracking-wider font-semibold">Full Name</div>
+                                    <div className="font-mono text-sm md:text-xl font-bold text-white uppercase truncate tracking-wide leading-tight">
+                                        {member.name}
+                                    </div>
+                                </div>
+
+                                {/* Row Details */}
+                                <div className="grid grid-cols-2 gap-y-2 gap-x-4">
+                                    <div>
+                                        <div className="text-[8px] md:text-[10px] text-indigo-200 uppercase tracking-wider font-semibold">Date of Birth</div>
+                                        <div className="font-mono text-xs md:text-sm font-bold text-white">{member.doy} / {member.dom} / {member.dob}</div>
+                                    </div>
+                                    <div>
+                                        <div className="text-[8px] md:text-[10px] text-indigo-200 uppercase tracking-wider font-semibold">Sex</div>
+                                        <div className="font-mono text-xs md:text-sm font-bold text-white">M</div>
+                                    </div>
+                                    <div>
+                                        <div className="text-[8px] md:text-[10px] text-indigo-200 uppercase tracking-wider font-semibold">Place of Birth</div>
+                                        <div className="font-mono text-xs md:text-sm font-bold text-white uppercase">Kolkata, India</div>
+                                    </div>
+                                    <div className="flex items-center">
+                                         <Fingerprint className="text-indigo-300/50 w-8 h-8" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Machine Readable Zone (Bottom) */}
+                        <div className="absolute bottom-4 left-0 w-full px-6 pointer-events-none">
+                            <div className="font-mono text-[10px] md:text-xs text-indigo-200/70 tracking-[2px] break-all leading-relaxed uppercase whitespace-nowrap overflow-hidden">
+                                P&lt;IND{member.name.split(' ')[0]}&lt;&lt;{member.name.split(' ')[1] || ''}&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br className="hidden md:block" />
+                                L898902&lt;&lt;3IND9501018M{new Date().getFullYear()}01015&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;06
+                            </div>
+                        </div>
                     </motion.div>
-                  </div>
+                    
+                    {/* Decorative Blob Behind Card */}
+                    <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] rounded-full blur-[60px] -z-10 opacity-40 ${index % 2 === 0 ? 'bg-indigo-500' : 'bg-purple-500'}`}></div>
                 </div>
 
                 {/* Content Side */}
                 <div className="lg:w-1/2 w-full">
-                  <h2 className="text-4xl lg:text-5xl font-bold mb-2 text-gray-900 dark:text-white">{member.name}</h2>
+                  <div className="flex items-center gap-4 mb-2">
+                     <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white">{member.name}</h2>
+                     <div className="flex gap-2">
+                        <a href={member.socials.github} className="p-2 bg-gray-100 dark:bg-gray-800 rounded-full hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-gray-600 dark:text-gray-400 hover:text-indigo-600 transition-colors"><Github size={18} /></a>
+                        <a href={member.socials.linkedin} className="p-2 bg-gray-100 dark:bg-gray-800 rounded-full hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-gray-600 dark:text-gray-400 hover:text-indigo-600 transition-colors"><Linkedin size={18} /></a>
+                     </div>
+                  </div>
+                  
                   <p className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600 text-xl font-bold mb-6 tracking-wide uppercase">
                     {member.role}
                   </p>
@@ -265,14 +337,18 @@ const About: React.FC = () => {
         .responsive-clip {
              clip-path: url(#customCardShape);
         }
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+        .font-handwriting {
+           font-family: 'Dancing Script', cursive;
+        }
       `}</style>
 
       {/* SVG Definition for the notched shape */}
       <svg width="0" height="0" className="absolute">
         <defs>
           <clipPath id="customCardShape" clipPathUnits="objectBoundingBox">
- <path d="M 0.04,0.15 L 0.36,0.15 C 0.38,0.15 0.4,0.13 0.4,0.1 L 0.4,0.05 C 0.4,0.02 0.42,0 0.45,0 L 0.96,0 C 0.98,0 1,0.02 1,0.05 L 1,0.95 C 1,0.98 0.98,1 0.56,1 L 0.04,1 C 0.02,1 0,0.98 0,0.55 L 0,0.2 C 0,0.17 0.02,0.55 0.04,0.55 Z" />       
-    </clipPath>
+             <path d="M 0.04,0.15 L 0.36,0.15 C 0.38,0.15 0.4,0.13 0.4,0.1 L 0.4,0.05 C 0.4,0.02 0.42,0 0.45,0 L 0.96,0 C 0.98,0 1,0.02 1,0.05 L 1,0.95 C 1,0.98 0.98,1 0.56,1 L 0.04,1 C 0.02,1 0,0.98 0,0.55 L 0,0.2 C 0,0.17 0.02,0.55 0.04,0.55 Z" />       
+          </clipPath>
         </defs>
       </svg>
 

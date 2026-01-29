@@ -140,7 +140,7 @@ const Home: React.FC = () => {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-10 max-w-2xl mx-auto"
               >
-                A dynamic freelance duo specializing in modern web development, stunning design, and innovative solutions that drive results.
+                A dynamic freelancer duo specializing in modern web development, stunning design, and innovative solutions that drive results.
               </motion.p>
 
               <motion.div
@@ -570,7 +570,9 @@ const Home: React.FC = () => {
           </div>
         </div>
       </section>
+        <div className="hidden md:block">
         <ScrollAnimation/>
+      </div>
       {/* ================= CTA SECTION ================= */}
       <CTASection/>
     </div>

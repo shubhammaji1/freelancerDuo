@@ -78,7 +78,7 @@ const Navbar: React.FC = () => {
                   />
                 </svg>
               <span className="text-xl font-bold bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent hidden sm:block">
-                FreelanceDuo
+                FreelancerDuo
               </span>
             </Link>
 
